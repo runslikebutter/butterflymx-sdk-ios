@@ -113,9 +113,11 @@ git add Submodules/ios-demo-app
 git commit -m "chore: update demo app submodule"
 ```
 
+`ButterflyMXSDK.xcworkspace/xcshareddata/swiftpm/Package.resolved` pins this repo's `main` to a fixed commit, and the demo in the workspace builds against that commit. If the updated demo uses SDK API newer than the pin, move the pin to the current `main` in the same PR.
+
 ### Testing SDK changes in the demo
 
-The demo depends on the SDK through SPM (the remote `butterflymx-sdk-ios` package). To build it against your local SDK changes, add this repo as a local package override: drag the repo's root folder into the demo project's Project Navigator (works whether you opened `ButterflyMX Demo.xcodeproj` or `ButterflyMXSDK.xcworkspace`). The root folder must be named `butterflymx-sdk-ios` for the override to apply.
+The demo depends on the SDK through SPM (the remote `butterflymx-sdk-ios` package). To build it against your local SDK changes, open `ButterflyMX Demo.xcodeproj` on its own and add this repo as a local package override: drag the repo's root folder into the Project Navigator. The root folder must be named `butterflymx-sdk-ios` for the override to apply.
 
 Step-by-step instructions, and how to clean up afterwards, are in the demo app's README: [Testing against a local SDK](https://github.com/runslikebutter/ios-demo-app#testing-against-a-local-sdk). Don't commit the changes this makes to the demo's `project.pbxproj` and `Package.resolved`.
 
