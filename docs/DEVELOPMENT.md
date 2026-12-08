@@ -51,7 +51,9 @@ git submodule update --init --recursive
 
 ### Open in Xcode
 
-Open `ButterflyMXSDK.xcworkspace` — it includes `BMXCore`, `BMXCall`, and the demo app submodule together, making it the best option for development and integration testing.
+Open `ButterflyMXSDK.xcworkspace` — it includes `BMXCore`, `BMXCall`, and the demo app submodule together.
+
+> **Note:** The demo app in the workspace still uses the remote SDK package from GitHub, not the `BMXCore` / `BMXCall` projects next to it, so SDK changes made in the workspace don't reach the demo by default. To build the demo against your local changes, see [Testing SDK changes in the demo](#testing-sdk-changes-in-the-demo).
 
 Alternatively, open `Package.swift` directly if you only need to work on the SDK packages in isolation.
 
@@ -100,7 +102,7 @@ The demo app lives in `Submodules/ios-demo-app`. It is a separate repository add
 
 ```bash
 cd Submodules/ios-demo-app
-open DemoApp.xcworkspace   # adjust name as needed
+open "ButterflyMX Demo.xcodeproj"
 ```
 
 To update the submodule to its latest commit:
@@ -110,6 +112,14 @@ git submodule update --remote Submodules/ios-demo-app
 git add Submodules/ios-demo-app
 git commit -m "chore: update demo app submodule"
 ```
+
+`ButterflyMXSDK.xcworkspace/xcshareddata/swiftpm/Package.resolved` pins this repo's `main` to a fixed commit, and the demo in the workspace builds against that commit. If the updated demo uses SDK API newer than the pin, move the pin to the current `main` in the same PR.
+
+### Testing SDK changes in the demo
+
+The demo depends on the SDK through SPM (the remote `butterflymx-sdk-ios` package). To build it against your local SDK changes, open `ButterflyMX Demo.xcodeproj` on its own and add this repo as a local package override: drag the repo's root folder into the Project Navigator. The root folder must be named `butterflymx-sdk-ios` for the override to apply.
+
+Step-by-step instructions, and how to clean up afterwards, are in the demo app's README: [Testing against a local SDK](https://github.com/runslikebutter/ios-demo-app#testing-against-a-local-sdk). Don't commit the changes this makes to the demo's `project.pbxproj` and `Package.resolved`.
 
 ---
 
